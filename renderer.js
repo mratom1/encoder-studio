@@ -358,7 +358,7 @@ function inspector() {
         'p',
         'help',
         smartSummary ||
-          'Run analysis for encoder and size estimate; test encode measures speed and estimates output size/time. Original audio is always copied.',
+          'Run analysis for encoder and size estimate; test encode measures speed and estimates output time. Audio is exported as stereo AAC for broad playback compatibility.',
       ),
     );
     select(p, 'Save file name', d, 'nameMode', [
@@ -1017,7 +1017,7 @@ async function applySmart() {
   let r = await api.smartPlan(d);
   d.encoder = d.gpu ? r.encoders[0] || null : null;
   d.recommendedQuality = r.quality;
-  smartSummary = `Encoder: ${d.encoder || 'CPU'} · Auto quality: ${r.quality} · ${r.estimatedBytes ? 'size budget ~' + (r.estimatedBytes / 1e6).toFixed(1) + ' MB' : 'size unknown until test'} · audio copy`;
+  smartSummary = `Encoder: ${d.encoder || 'CPU'} · Auto quality: ${r.quality} · ${r.estimatedBytes ? 'size budget ~' + (r.estimatedBytes / 1e6).toFixed(1) + ' MB' : 'size unknown until test'} · stereo AAC audio`;
   return r;
 }
 async function analyzeSmart() {
