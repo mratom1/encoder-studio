@@ -22,7 +22,7 @@
         'dashLayers',
         `${(job.sub?.enabled && job.cues?.length) || (job.tracks || []).some((t) => t.style?.enabled && t.cues?.length) ? 'Subtitle configured' : 'Subtitle not configured'} · ${job.logo?.enabled ? 'PNG configured' : 'PNG optional'} · ${job.text?.enabled ? 'Text configured' : 'Text optional'} · Additional layers: ${Object.keys(job.extra || {}).length}`,
       );
-      put('dashAudio', 'Audio track encoded as AAC for playback compatibility');
+      put('dashAudio', 'Audio track encoded as stereo AAC for playback compatibility');
       put(
         'dashVerify',
         job.mode === 'lossless' || job.verification === 'lossless'

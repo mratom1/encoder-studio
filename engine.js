@@ -213,7 +213,10 @@ const base = ['-hide_banner', '-loglevel', 'error', '-y', '-filter_complex_threa
 function audioOptions(source) {
   const audio = (source?.streams || []).filter((s) => s.codec_type === 'audio');
   if (!audio.length) return ['-an'];
-  return ['-c:a', 'aac', '-b:a', '192k'];
+  // The bundled AAC encoder is intentionally conservative about multichannel
+  // layouts. Downmixing to stereo keeps every export playable instead of
+  // failing at the first audio frame on 5.1/7.1 sources.
+  return ['-c:a', 'aac', '-b:a', '192k', '-ac', '2'];
 }
 async function preview(d, onProcess, raster) {
   tools();
