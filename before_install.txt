@@ -22,4 +22,3 @@ ENCODER STUDIO 6.8.0 — BEFORE INSTALLATION
 7. Builds without code signing may trigger Windows SmartScreen or macOS
    Gatekeeper. Do not disable system security; use a trusted signed release.
 8. Check license.txt. All rights reserved; official installers may be used but not redistributed.
-

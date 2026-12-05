@@ -216,7 +216,7 @@ function inspector() {
       'help',
       tab === 'export'
         ? 'Choose size control and verification separately. Fast export avoids the full SSIM pass.'
-        : 'Move or resize directly on the preview. Text uses Chromium Canvas; preview and export use the same overlay renderer.',
+        : 'Move or resize layers directly on the preview. Fine-tune their appearance below.',
     ),
   );
   if (tab === 'sub') {

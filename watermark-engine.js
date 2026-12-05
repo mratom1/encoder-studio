@@ -12,12 +12,14 @@ async function assets(d, tmp, raster, overlay, cancelled = () => false) {
   for (const k of keys(d)) {
     if (cancelled()) throw Error('Cancelled');
     let l = d[k];
-    if (l?.enabled && l.animated && kind(d, k) === 'logo' && !(l.animationDuration > 0)) {
+    let animationFormat;
+    if (l?.enabled && l.animated && kind(d, k) === 'logo') {
       let m = await require('./engine').probe(l.path, { cancelled });
+      animationFormat = m.format.format_name;
       l.animationDuration = Number(m.format.duration) || 0;
       if (!l.animationDuration) throw Error('Cannot determine animated watermark duration');
     }
-    if (l?.enabled && l.animated && kind(d, k) === 'logo' && /\.apng$/i.test(l.path)) {
+    if (animationFormat === 'apng') {
       // APNG demuxers can stall when stream_loop seeks back to the first packet.
       // Decode one cycle into a seekable lossless container, retaining alpha.
       const engine = require('./engine');
