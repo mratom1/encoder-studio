@@ -40,16 +40,20 @@ function openCueEditor() {
   }
   function setCues(c) {
     editable();
-    if (trackId === 'primary') d.cues = c;
-    else track().cues = c;
-    track().style.enabled = c.length > 0;
+    // Keep the primary track wired to the project root. A detached array here
+    // used to make a newly added cue appear in the editor but disappear from
+    // the renderer/export snapshot after the next refresh.
+    if (trackId === 'primary') d.cues = [...c];
+    else track().cues = [...c];
+    const activeTrack = SubTools.tracks(d).find((t) => t.id === trackId);
+    if (activeTrack) activeTrack.style.enabled = c.length > 0;
   }
   function change(c, selection = null) {
     editable();
     commitHistory();
-    c.sort((a, b) => a.start - b.start || a.end - b.end);
-    setCues(c);
-    selected = selection ? c.indexOf(selection) : -1;
+    const sorted = [...c].sort((a, b) => a.start - b.start || a.end - b.end);
+    setCues(sorted);
+    selected = selection ? sorted.indexOf(selection) : -1;
     inspector();
     layers();
     guides();

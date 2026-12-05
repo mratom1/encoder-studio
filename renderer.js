@@ -231,6 +231,7 @@ function inspector() {
   );
   if (tab === 'sub') {
     button(p, 'Open subtitle editor · Add / Edit / Delete', () => openCueEditor());
+    button(p, '＋ Add subtitle at playhead', () => openCueEditor());
     button(
       p,
       d.cues.length ? `${d.cues.length} subtitle cues · Change SRT` : '＋ Import SRT',
