@@ -491,17 +491,29 @@ main[inert] aside,
 main[inert] .layers {
   opacity: 0.65;
 }
+.export-locked::before,
 .export-locked::after {
-  content: 'Encoding — editing locked';
   position: absolute;
-  top: 10px;
-  left: 10px;
-  background: #171923dd;
-  color: white;
-  padding: 8px 12px;
-  border-radius: 6px;
+  inset: 0;
   z-index: 20;
   pointer-events: none;
+}
+.export-locked::before {
+  content: '';
+  background: linear-gradient(180deg, #090b11a8, #090b1166 45%, #090b11a8);
+  backdrop-filter: blur(1.5px);
+}
+.export-locked::after {
+  content: 'Encoding — editing locked';
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(24px, 3.2vw, 48px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 18px #000, 0 0 40px #7967f688;
 }
 
 .previewhead {
