@@ -1,4 +1,4 @@
-ENCODER STUDIO 6.8.0 — BEFORE INSTALLATION
+ENCODER STUDIO 6.9.0 — BEFORE INSTALLATION
 
 1. Keep a backup of all original videos, subtitles, logos, fonts and projects.
 2. Install a compatible 64-bit operating system and a working FFmpeg/FFprobe
@@ -18,7 +18,7 @@ ENCODER STUDIO 6.8.0 — BEFORE INSTALLATION
 6. Fast Export does not verify SSIM. Smart samples frames; Full checks all
    frames; Lossless checks decoded pixel hashes of the composited reference.
    Verified export currently accepts unrotated square-pixel 8-bit SDR
-   yuv420p sources. Audio copying can fail for incompatible MP4 audio codecs.
+   yuv420p sources. Audio is exported as stereo AAC for broad playback compatibility.
 7. Builds without code signing may trigger Windows SmartScreen or macOS
    Gatekeeper. Do not disable system security; use a trusted signed release.
 8. Check license.txt. All rights reserved; official installers may be used but not redistributed.

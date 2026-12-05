@@ -1,5 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('studio', {
+  version: require('./package.json').version,
   recentProjects: () => ipcRenderer.invoke('recent-projects'),
   openRecent: (p) => ipcRenderer.invoke('recent-open', p),
   removeRecent: (p) => ipcRenderer.invoke('recent-remove', p),

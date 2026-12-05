@@ -1,6 +1,7 @@
 const $ = (id) => document.getElementById(id),
   api = window.studio;
 const appearance = $('appearance');
+if ($('appVersion')) $('appVersion').textContent = api.version;
 const savedAppearance = localStorage.getItem('encoder-studio-appearance') || 'dark';
 document.documentElement.dataset.appearance = savedAppearance;
 if (appearance) {
@@ -212,7 +213,7 @@ function inspector() {
     const icon = el('div', 'about-icon', '▶');
     panel.append(icon);
     panel.append(el('h2', 'about-title', 'Encoder Studio'));
-    panel.append(el('p', 'about-version', 'App Version 6.9.0'));
+    panel.append(el('p', 'about-version', 'App Version ' + api.version));
     panel.append(
       el(
         'p',
