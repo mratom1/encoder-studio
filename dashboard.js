@@ -22,7 +22,7 @@
         'dashLayers',
         `${(job.sub?.enabled && job.cues?.length) || (job.tracks || []).some((t) => t.style?.enabled && t.cues?.length) ? 'Subtitle configured' : 'Subtitle not configured'} · ${job.logo?.enabled ? 'PNG configured' : 'PNG optional'} · ${job.text?.enabled ? 'Text configured' : 'Text optional'} · Additional layers: ${Object.keys(job.extra || {}).length}`,
       );
-      put('dashAudio', 'Audio track preserved (AAC fallback if needed)');
+      put('dashAudio', 'Audio track encoded as AAC for playback compatibility');
       put(
         'dashVerify',
         job.mode === 'lossless' || job.verification === 'lossless'
@@ -64,7 +64,7 @@
       $('dashBar').value = 100;
       put('dashEta', '00:00');
       put('dashSize', (result.size / 1e6).toFixed(1) + ' MB (actual)');
-      put('dashAudio', 'Audio stream copy completed');
+      put('dashAudio', 'AAC audio track completed');
       put('dashVerify', result.report);
     },
     stop(cancelled) {

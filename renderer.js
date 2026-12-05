@@ -206,6 +206,42 @@ function inspector() {
     .forEach((e) => e.classList.toggle('active', e.dataset.tab === tab));
   let p = $('inspector');
   p.replaceChildren();
+  if (tab === 'about') {
+    p.append(el('div', 'about-panel'));
+    const panel = p.lastElementChild;
+    const icon = el('div', 'about-icon', '▶');
+    panel.append(icon);
+    panel.append(el('h2', 'about-title', 'Encoder Studio'));
+    panel.append(el('p', 'about-version', 'App Version 6.9.0'));
+    panel.append(
+      el(
+        'p',
+        'help about-description',
+        'Offline video encoding workspace for subtitles, watermarks and reliable GPU-assisted exports.',
+      ),
+    );
+    panel.append(el('h3', 'about-donate-title', 'Support development'));
+    panel.append(
+      el('p', 'help', 'If Encoder Studio helps your workflow, you can donate through PayPal.'),
+    );
+    const qr = el('img', 'paypal-qr');
+    qr.src = 'assets/paypal-qr.png';
+    qr.alt = 'PayPal donation QR code';
+    panel.append(qr);
+    const account = el('div', 'paypal-account');
+    account.append(el('code', '', 'mratom.mr68@gmail.com'));
+    const copy = button(account, 'Copy', async () => {
+      try {
+        await navigator.clipboard.writeText('mratom.mr68@gmail.com');
+        status('PayPal account copied');
+      } catch {
+        status('PayPal account: mratom.mr68@gmail.com');
+      }
+    });
+    copy.classList.add('copy-button');
+    panel.append(account);
+    return;
+  }
   let l = d[tab],
     kind = layerKind(tab);
   p.append(
@@ -954,6 +990,7 @@ $('export').onclick = async () => {
     recordExport(job, 'Completed', r);
     $('progress').value = 100;
     status(`Saved ${(r.size / 1e6).toFixed(2)} MB · ${r.report}`);
+    $('progress').value = 0;
     alert('Export complete\n' + r.report);
   } catch (e) {
     window.encodingDashboard.stop(stopping);

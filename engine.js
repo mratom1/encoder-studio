@@ -207,15 +207,12 @@ function temp() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'ves-'));
 }
 const base = ['-hide_banner', '-loglevel', 'error', '-y', '-filter_complex_threads', '1'];
-// MP4 cannot carry every audio codec that users commonly put in MKV/WEBM
-// sources. Copy compatible tracks byte-for-byte, but make an AAC fallback for
-// PCM, Opus, Vorbis and other codecs so an export never silently loses audio.
+// Always produce a broadly compatible AAC track. Copying an otherwise valid
+// source track can still leave audio silent in Windows players when the source
+// codec/profile is not supported by the MP4 playback stack.
 function audioOptions(source) {
   const audio = (source?.streams || []).filter((s) => s.codec_type === 'audio');
   if (!audio.length) return ['-an'];
-  const copyable = new Set(['aac', 'alac', 'ac3', 'eac3', 'mp3', 'mp2']);
-  if (audio.every((s) => copyable.has(String(s.codec_name || '').toLowerCase())))
-    return ['-c:a', 'copy'];
   return ['-c:a', 'aac', '-b:a', '192k'];
 }
 async function preview(d, onProcess, raster) {
