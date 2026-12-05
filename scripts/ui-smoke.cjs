@@ -36,10 +36,12 @@ app.whenReady().then(async () => {
         for (const tab of tabs) tab.click();
         tabs[0].click();
         resolve({title: document.title, bridge: typeof window.studio, tabs: tabs.length,
+          about: tabs.some(tab => tab.dataset.tab === 'about'),
           visible: rect.width > 0 && rect.bottom < innerHeight,
           overflow: document.documentElement.scrollWidth > innerWidth});
       })))`);
-      assert.equal(result.tabs, 4);
+      assert.equal(result.tabs, 5);
+      assert.equal(result.about, true);
       assert.equal(result.bridge, 'object');
       assert.equal(result.visible, true);
       assert.equal(result.overflow, false);
