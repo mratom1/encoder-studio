@@ -36,10 +36,10 @@ export PKG_CONFIG_LIBDIR="$prefix/lib/pkgconfig"
 platform="$(uname -s)"
 link_flags="-L$prefix/lib"
 extra_libs="-lstdc++"
-ffmpeg_platform=()
+configure_platform_args=()
 if [[ "$platform" == MINGW* || "$platform" == MSYS* ]]; then
   link_flags="$link_flags -static -static-libgcc -static-libstdc++"
-  ffmpeg_platform+=(--target-os=mingw32)
+  configure_platform_args+=(--target-os=mingw32)
 elif [[ "$platform" == Darwin ]]; then
   extra_libs="-lc++"
 fi
@@ -58,7 +58,7 @@ perl -pi -e 's/(cmake_policy\(SET CMP00(?:25|54)) OLD\)/$1 NEW)/' "$work/x265/so
 cmake -S "$work/x265/source" -B "$work/x265-build" -G 'Unix Makefiles' -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" -DENABLE_SHARED=OFF -DENABLE_CLI=OFF -DENABLE_ASSEMBLY=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build "$work/x265-build" --parallel "$jobs"
 cmake --install "$work/x265-build"
-(cd "$work/ffmpeg" && ./configure --prefix="$prefix" --disable-autodetect --disable-shared --enable-static --disable-doc --disable-debug --disable-ffplay --disable-network --enable-gpl --enable-version3 --enable-libx264 --enable-libx265 --enable-zlib --pkg-config-flags=--static --extra-cflags="-I$prefix/include" --extra-ldflags="$link_flags" --extra-libs="$extra_libs" "${ffmpeg_platform[@]-}" && make -j"$jobs" && make install)
+(cd "$work/ffmpeg" && ./configure --prefix="$prefix" --disable-autodetect --disable-shared --enable-static --disable-doc --disable-debug --disable-ffplay --disable-network --enable-gpl --enable-version3 --enable-libx264 --enable-libx265 --enable-zlib --pkg-config-flags=--static --extra-cflags="-I$prefix/include" --extra-ldflags="$link_flags" --extra-libs="$extra_libs" "${configure_platform_args[@]}" && make -j"$jobs" && make install)
 
 suffix=''
 [[ "$platform" != MINGW* && "$platform" != MSYS* ]] || suffix='.exe'
