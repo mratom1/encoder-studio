@@ -61,6 +61,8 @@ jobs:
           echo "FFMPEG=$GITHUB_WORKSPACE/vendor/ffmpeg" >> "$GITHUB_ENV"
           echo "FFPROBE=$GITHUB_WORKSPACE/vendor/ffmpeg" >> "$GITHUB_ENV"
           echo "ENCODER_FFMPEG_DIR=$GITHUB_WORKSPACE/vendor/ffmpeg" >> "$GITHUB_ENV"
+          echo "ENCODER_FFMPEG_SHA256=$(sha256sum vendor/ffmpeg/ffmpeg | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          echo "ENCODER_FFPROBE_SHA256=$(sha256sum vendor/ffmpeg/ffprobe | cut -d' ' -f1)" >> "$GITHUB_ENV"
       - run: npm ci
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
