@@ -1,7 +1,7 @@
 const fs = require('node:fs'),
   os = require('node:os'),
   path = require('node:path');
-const { tools, run, probe, build } = require('./engine');
+const { tools, run, probe, build, audioOptions } = require('./engine');
 const cpu = (c) => (c === 'h264' ? 'libx264' : 'libx265');
 function options(d, encoder, attempt = 0, bitrate = 0) {
   return require('./native-core').request('options', { settings: d, encoder, attempt, bitrate });
@@ -105,8 +105,7 @@ async function sample(d, h) {
         ...options(d, enc, 0, rate),
         '-map',
         '0:a?',
-        '-c:a',
-        'copy',
+        ...audioOptions(await probe(d.video)),
         '-t',
         String(duration),
         '-movflags',
