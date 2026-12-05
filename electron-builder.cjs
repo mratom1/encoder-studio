@@ -27,7 +27,7 @@ const extra = [
 module.exports = {
   appId: 'local.encoderstudio.desktop',
   productName: 'Encoder Studio',
-  directories: { output: 'dist' },
+  directories: { output: process.env.ENCODER_DIST_DIR || 'dist' },
   asar: true,
   files: [
     '*.js',
