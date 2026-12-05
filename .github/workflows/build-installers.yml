@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   package:
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -30,15 +30,37 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Install FFmpeg (Windows)
+      - name: Install Windows build tools
         if: runner.os == 'Windows'
-        run: choco install ffmpeg --no-progress -y
-      - name: Install FFmpeg (macOS)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            make perl tar curl
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-nasm
+            mingw-w64-x86_64-pkgconf
+      - name: Install macOS build tools
         if: runner.os == 'macOS'
-        run: brew install ffmpeg
-      - name: Install FFmpeg and display support (Linux)
+        run: brew install nasm pkg-config
+      - name: Install Linux build tools
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg xvfb libfuse2
+        run: sudo apt-get update && sudo apt-get install -y build-essential cmake nasm pkg-config xvfb libfuse2
+      - name: Build bundled media tools (Windows)
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: bash scripts/build-ffmpeg.sh
+      - name: Build bundled media tools (Unix)
+        if: runner.os != 'Windows'
+        run: bash scripts/build-ffmpeg.sh
+      - name: Select bundled media tools
+        shell: bash
+        run: |
+          echo "FFMPEG=$GITHUB_WORKSPACE/vendor/ffmpeg" >> "$GITHUB_ENV"
+          echo "FFPROBE=$GITHUB_WORKSPACE/vendor/ffmpeg" >> "$GITHUB_ENV"
+          echo "ENCODER_FFMPEG_DIR=$GITHUB_WORKSPACE/vendor/ffmpeg" >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm run check
       - run: npm run format:check
@@ -60,6 +82,7 @@ jobs:
             dist/*.dmg
             dist/*.AppImage
             dist/*.deb
+            artifacts/FFmpeg-corresponding-source.tar.gz
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()

@@ -8,3 +8,6 @@ artifacts/
 .DS_Store
 Thumbs.db
 installer-notice.txt
+vendor/
+.build/
+native/target/

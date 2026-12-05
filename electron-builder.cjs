@@ -10,13 +10,14 @@ fs.writeFileSync(
 const extra = [
   { from: 'license.txt', to: 'license.txt' },
   { from: 'before_install.txt', to: 'before_install.txt' },
+  { from: 'THIRD_PARTY_NOTICES.md', to: 'THIRD_PARTY_NOTICES.md' },
 ];
 // Optional external tool distribution. Supply the correctly licensed binary
 // pair and required notices/source materials for the selected target first.
-if (process.env.ENCODER_FFMPEG_DIR) {
-  const dir = path.resolve(process.env.ENCODER_FFMPEG_DIR);
+{
+  const dir = path.resolve(process.env.ENCODER_FFMPEG_DIR || path.join(root, 'vendor', 'ffmpeg'));
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory())
-    throw Error('ENCODER_FFMPEG_DIR must be a directory');
+    throw Error('Build the bundled media tools with scripts/build-ffmpeg.sh before packaging');
   extra.push({ from: dir, to: 'ffmpeg' });
 }
 module.exports = {
@@ -28,6 +29,7 @@ module.exports = {
     '*.js',
     '*.html',
     '*.css',
+    'assets/**',
     'package.json',
     'README.md',
     '!*-test.js',

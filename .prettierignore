@@ -3,3 +3,6 @@ dist
 artifacts
 package-lock.json
 installer-notice.txt
+vendor
+.build
+native/target
