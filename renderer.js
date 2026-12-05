@@ -1,5 +1,15 @@
 const $ = (id) => document.getElementById(id),
   api = window.studio;
+const appearance = $('appearance');
+const savedAppearance = localStorage.getItem('encoder-studio-appearance') || 'dark';
+document.documentElement.dataset.appearance = savedAppearance;
+if (appearance) {
+  appearance.value = savedAppearance;
+  appearance.addEventListener('change', () => {
+    document.documentElement.dataset.appearance = appearance.value;
+    localStorage.setItem('encoder-studio-appearance', appearance.value);
+  });
+}
 const style = (x, y, size) => ({
   enabled: false,
   x,

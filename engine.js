@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const { spawn } = require('node:child_process');
+const { mediaProcess } = require('./native-core');
 const { spawnSync } = require('node:child_process');
 function resolveTool(name) {
   const exe = name + (process.platform === 'win32' ? '.exe' : '');
@@ -19,7 +19,17 @@ function resolveTool(name) {
       path.join(process.resourcesPath, 'ffmpeg', exe),
       path.join(process.resourcesPath, 'ffmpeg', 'bin', exe),
     );
-  candidates.push(path.join(__dirname, exe), path.join(__dirname, 'bin', exe), exe);
+  candidates.push(
+    path.join(__dirname, 'vendor', 'ffmpeg', exe),
+    path.join(__dirname, exe),
+    path.join(__dirname, 'bin', exe),
+  );
+  candidates.push(
+    ...(process.env.PATH || '')
+      .split(path.delimiter)
+      .filter(Boolean)
+      .map((directory) => path.join(directory, exe)),
+  );
   if (process.platform !== 'win32')
     candidates.push(
       path.join('/opt/homebrew/bin', exe),
@@ -43,7 +53,7 @@ function tools() {
 function run(cmd, args, opts = {}) {
   return new Promise((resolve, reject) => {
     if (opts.cancelled?.()) return reject(Error('Cancelled'));
-    const p = spawn(cmd, args, {
+    const p = mediaProcess(cmd, args, {
       cwd: opts.cwd,
       windowsHide: true,
       stdio: ['ignore', 'pipe', 'pipe'],

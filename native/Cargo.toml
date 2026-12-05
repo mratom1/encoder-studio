@@ -1,0 +1,27 @@
+[package]
+name = "encoder-core"
+version = "6.9.0"
+edition = "2024"
+publish = false
+license-file = "LICENSE"
+
+[lib]
+name = "encoder_core"
+
+[[bin]]
+name = "encoder-core"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Security"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

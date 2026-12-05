@@ -3,28 +3,8 @@ const fs = require('node:fs'),
   path = require('node:path');
 const { tools, run, probe, build } = require('./engine');
 const cpu = (c) => (c === 'h264' ? 'libx264' : 'libx265');
-function options(d, enc, attempt = 0, bitrate = 0) {
-  const n = enc.endsWith('_nvenc'),
-    a = enc.endsWith('_amf'),
-    q = enc.endsWith('_qsv');
-  let o = ['-c:v', enc, '-pix_fmt', 'yuv420p', '-fps_mode', 'passthrough'];
-  if (d.mode === 'lossless')
-    return [
-      ...o,
-      '-preset',
-      'fast',
-      ...(d.codec === 'h264' ? ['-crf', '0'] : ['-x265-params', 'lossless=1']),
-    ];
-  if (n) o.push('-preset', 'p5');
-  else if (q) o.push('-preset', 'medium');
-  else if (!a) o.push('-preset', attempt ? 'slow' : 'fast');
-  let quality = d.autoQuality ? Math.max(15, Math.min(22, Number(d.recommendedQuality) || 18)) : 15;
-  if (bitrate) o.push('-b:v', String(bitrate), ...(n ? ['-rc', 'vbr', '-spatial-aq', '1'] : []));
-  else if (n) o.push('-rc', 'vbr', '-cq', String(quality), '-b:v', '0');
-  else if (q) o.push('-global_quality', String(quality));
-  else if (a) o.push('-rc', 'cqp', '-qp_i', String(quality), '-qp_p', String(quality));
-  else o.push('-crf', String(quality));
-  return o;
+function options(d, encoder, attempt = 0, bitrate = 0) {
+  return require('./native-core').request('options', { settings: d, encoder, attempt, bitrate });
 }
 async function detect(codec, h = {}) {
   let { ff } = tools(),
@@ -58,18 +38,19 @@ async function detect(codec, h = {}) {
   return out;
 }
 function plan(d, m) {
-  let v = m.streams.find((x) => x.codec_type === 'video'),
-    duration = d.meta.duration;
-  let fps = String(v.avg_frame_rate || '25/1')
-    .split('/')
-    .map(Number);
-  fps = fps[0] / fps[1] || 25;
-  let rate =
-    Number(v.bit_rate) || Math.max(30000, (d.meta.bytes * 8) / duration - d.meta.audioRate);
-  let density = rate / (v.width * v.height * fps);
-  let quality = density < 0.045 ? 16 : density < 0.1 ? 18 : 20;
-  let cap = d.mode === 'source' ? d.meta.bytes : d.mode === 'target' ? d.target * 1e6 : null;
-  return { quality, fps, sourceRate: rate, cap, estimatedBytes: cap ? cap * 0.96 : null };
+  const video = m.streams.find((stream) => stream.codec_type === 'video');
+  if (!video) throw Error('No video stream');
+  return require('./native-core').request('plan', {
+    width: video.width,
+    height: video.height,
+    duration: d.meta.duration,
+    bytes: d.meta.bytes,
+    audioRate: d.meta.audioRate || 0,
+    videoRate: Number(video.bit_rate) || null,
+    frameRate: String(video.avg_frame_rate || '25/1'),
+    mode: d.mode,
+    targetMb: Number(d.target) || null,
+  });
 }
 async function sample(d, h) {
   let { ff } = tools(),

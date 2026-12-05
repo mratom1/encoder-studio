@@ -5,6 +5,46 @@
   --line: #343641;
   --muted: #a4a6b7;
 }
+:root[data-appearance='classic'] {
+  --panel: #20252d;
+  --line: #46505c;
+  --muted: #b7c0ca;
+}
+:root[data-appearance='midnight'] {
+  --panel: #131826;
+  --line: #2f3b55;
+  --muted: #aab9d2;
+}
+:root[data-appearance='nord'] {
+  --panel: #252b38;
+  --line: #4c566a;
+  --muted: #b8c0cf;
+}
+:root[data-appearance='pastel'] {
+  --panel: #292536;
+  --line: #5c526b;
+  --muted: #c7bcd3;
+}
+:root[data-appearance='sakura'] {
+  --panel: #2b2029;
+  --line: #634453;
+  --muted: #d2b8c5;
+}
+:root[data-appearance='classic'] body {
+  background: #151a20;
+}
+:root[data-appearance='midnight'] body {
+  background: #0c111d;
+}
+:root[data-appearance='nord'] body {
+  background: #1e2430;
+}
+:root[data-appearance='pastel'] body {
+  background: #211d2a;
+}
+:root[data-appearance='sakura'] body {
+  background: #241920;
+}
 body {
   background: #101116;
   color: #eeedf5;
@@ -38,6 +78,21 @@ header {
 .headright {
   font-size: 12px;
   gap: 12px;
+}
+.appearance-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #aaa8b8;
+  font-size: 11px;
+}
+.appearance-picker select {
+  background: #20212a;
+  color: #e5e2ed;
+  border: 1px solid #3b3c49;
+  border-radius: 7px;
+  padding: 7px 9px;
+  font: inherit;
 }
 main {
   padding: 20px 24px;

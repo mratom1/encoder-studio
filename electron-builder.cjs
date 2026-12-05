@@ -11,6 +11,10 @@ const extra = [
   { from: 'license.txt', to: 'license.txt' },
   { from: 'before_install.txt', to: 'before_install.txt' },
   { from: 'THIRD_PARTY_NOTICES.md', to: 'THIRD_PARTY_NOTICES.md' },
+  {
+    from: `native/target/release/encoder-core${process.platform === 'win32' ? '.exe' : ''}`,
+    to: `core/encoder-core${process.platform === 'win32' ? '.exe' : ''}`,
+  },
 ];
 // Optional external tool distribution. Supply the correctly licensed binary
 // pair and required notices/source materials for the selected target first.
