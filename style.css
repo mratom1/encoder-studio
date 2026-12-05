@@ -1095,6 +1095,9 @@ footer {
 body.is-encoding footer .gradient-track.footer-progress {
   display: none;
 }
+body.is-encoding footer .progresswrap {
+  visibility: hidden;
+}
 @media (prefers-reduced-motion: reduce) {
   .is-encoding .gradient-fill {
     animation: none;

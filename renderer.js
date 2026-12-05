@@ -918,13 +918,16 @@ $('cancel').disabled = true;
 api.progress((v) => {
   if (stopping) return;
   window.encodingDashboard.update(v);
-  status(
-    (typeof batchLabel === 'string' ? batchLabel : '') +
-      v.label +
-      ' · ' +
-      v.percent.toFixed(1) +
-      '%',
-  );
+  // The dashboard owns the live percentage while encoding. Keep the footer
+  // quiet so users never see two competing progress readouts.
+  if (!busy)
+    status(
+      (typeof batchLabel === 'string' ? batchLabel : '') +
+        v.label +
+        ' · ' +
+        v.percent.toFixed(1) +
+        '%',
+    );
   $('progress').value = v.percent;
 });
 $('cancel').onclick = async () => {
