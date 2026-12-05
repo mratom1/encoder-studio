@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: file:; media-src 'self' file:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data: blob:"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <title>Video Encoder Studio</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="mark">▶</div>
+        <div><strong>Encoder Studio</strong><small>POST-PRODUCTION WORKSPACE / 6.9</small></div>
+      </div>
+      <div class="headright">
+        <span class="dot"></span> Offline workspace
+        <button id="projectTools">Projects & history</button
+        ><button id="open" class="primary">＋ Open video</button>
+      </div>
+    </header>
+    <main>
+      <section class="workspace">
+        <div class="filebar">
+          <div><small>SOURCE VIDEO</small><strong id="filename">No video selected</strong></div>
+          <span id="meta">—</span>
+        </div>
+        <div class="previewhead">
+          <span>PREVIEW</span><span id="previewstatus">Ready</span><button id="undo">Undo</button
+          ><button id="redo">Redo</button><button id="snap" class="on">Snap</button
+          ><button id="safe" class="on">Safe</button><button id="compare">Show original</button
+          ><button id="full">Fullscreen</button><button id="clean">Hide guides</button>
+        </div>
+        <div class="viewport" id="viewport">
+          <div id="stage">
+            <video id="video" preload="metadata" playsinline></video><canvas id="overlay"></canvas
+            ><img id="frame" draggable="false" hidden />
+            <div id="empty">
+              <div class="empty-content">
+                <span class="empty-symbol" aria-hidden="true">▷</span>
+                <small>YOUR NEXT CUT STARTS HERE</small>
+                <h1>Make every frame count.</h1>
+                <p>
+                  Subtitles, watermarks and precise exports.<br />A complete workspace, on your
+                  device.
+                </p>
+                <button id="emptyOpen" class="primary">＋ Open video</button>
+                <span class="empty-formats">MP4 · MOV · MKV · AVI · WEBM</span>
+              </div>
+            </div>
+            <div id="guides"></div>
+          </div>
+        </div>
+        <div class="transport" id="transport">
+          <button
+            id="transportGrip"
+            title="Drag playback controls"
+            aria-label="Drag playback controls"
+            hidden
+          >
+            ⠿</button
+          ><button id="play" aria-label="Play or pause">▶</button
+          ><button id="back" aria-label="Back five seconds">−5s</button
+          ><input
+            id="seek"
+            aria-label="Playback position"
+            type="range"
+            min="0"
+            max="1"
+            step="0.04"
+            value="0"
+          /><button id="forward">+5s</button><button id="mute" title="Mute / unmute">🔊</button
+          ><input
+            id="volume"
+            aria-label="Volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="1"
+          /><button id="exact" title="Render current frame using export engine">Exact frame</button
+          ><span id="clock">00:00 / 00:00</span
+          ><select id="fullLayer" aria-label="Select overlay layer" hidden></select
+          ><label id="fullOpacityWrap" hidden
+            >Opacity
+            <input
+              id="fullOpacity"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              aria-label="Overlay opacity" /><span id="fullOpacityValue"></span></label
+          ><button id="fullAddLogo" hidden>＋ Logo</button
+          ><button id="fullGuides" hidden>Guides</button
+          ><button id="fullOriginal" hidden>Original</button
+          ><button id="fullExit" hidden>Exit fullscreen</button>
+        </div>
+        <div class="layershead">LAYERS <span>Drag on preview to move · Corner to resize</span></div>
+        <div class="layer-actions">
+          <button id="addImage">＋ Image layer</button><button id="addText">＋ Text layer</button>
+        </div>
+        <div class="layers" id="layers"></div>
+      </section>
+      <aside>
+        <div class="tabs">
+          <button data-tab="sub" class="active">Subtitle</button
+          ><button data-tab="logo">Logo</button><button data-tab="text">Text</button
+          ><button data-tab="export">Export</button>
+        </div>
+        <div id="inspector" aria-label="Layer and export settings"></div>
+      </aside>
+    </main>
+    <section id="encodingDashboard" hidden aria-label="Encoding dashboard">
+      <div class="dash-top">
+        <strong id="dashPhase">Preparing</strong><strong id="dashPct">0.0%</strong>
+      </div>
+      <progress id="dashBar" max="100" value="0"></progress>
+      <div class="dash-grid">
+        <div><small>Encoding speed</small><strong id="dashSpeed">—</strong></div>
+        <div><small>Stage remaining (est.)</small><strong id="dashEta">—</strong></div>
+        <div><small>Encoding FPS</small><strong id="dashFps">—</strong></div>
+        <div><small>GPU usage</small><strong id="dashGpu">—</strong></div>
+        <div><small>GPU temperature</small><strong id="dashTemp">—</strong></div>
+        <div><small>Estimated size</small><strong id="dashSize">—</strong></div>
+      </div>
+      <div class="dash-notes">
+        <span id="dashLayers"></span><span id="dashAudio"></span><span id="dashVerify"></span>
+      </div>
+    </section>
+    <footer>
+      <div class="progresswrap">
+        <div id="status">Ready to encode</div>
+        <progress id="progress" value="0" max="100"></progress>
+      </div>
+      <button id="cancel">Cancel</button
+      ><button id="export" class="primary">Start encoding ↗</button>
+    </footer>
+    <script src="subtitle-tools.js"></script>
+    <script src="raster.js"></script>
+    <script src="progress-visual.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="watermark.js"></script>
+    <script src="renderer.js"></script>
+    <script src="watermark-ui.js"></script>
+    <script src="cue-ui.js"></script>
+    <script src="fullscreen.js"></script>
+    <script src="production-ui.js"></script>
+    <script src="production-init.js"></script>
+    <script src="project-history.js"></script>
+  </body>
+</html>

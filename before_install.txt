@@ -1,0 +1,25 @@
+ENCODER STUDIO 6.8.0 — BEFORE INSTALLATION
+
+1. Keep a backup of all original videos, subtitles, logos, fonts and projects.
+2. Install a compatible 64-bit operating system and a working FFmpeg/FFprobe
+   build with the encoders you intend to use. Put both tools on PATH.
+   Windows: install Gyan.FFmpeg (for example via winget).
+   macOS: install FFmpeg via Homebrew, or provide a compatible build.
+   Linux: install FFmpeg from your distribution's package manager.
+   Check both ffmpeg -version and ffprobe -version before opening a video.
+3. Install GPU drivers if hardware encoding is desired. GPU support is
+   detected at runtime; CPU fallback is available. Preview playback depends
+   on the codecs supported by the installed Electron/Chromium runtime.
+4. Allow sufficient free disk space for the source, temporary overlay files,
+   output, and verification files. Keep source assets at their original paths.
+5. The app works locally. Node.js and npm are required for source builds only,
+   not for an installed Electron package. FFmpeg is an external dependency
+   unless supplied separately in the installer resources.
+6. Fast Export does not verify SSIM. Smart samples frames; Full checks all
+   frames; Lossless checks decoded pixel hashes of the composited reference.
+   Verified export currently accepts unrotated square-pixel 8-bit SDR
+   yuv420p sources. Audio copying can fail for incompatible MP4 audio codecs.
+7. Builds without code signing may trigger Windows SmartScreen or macOS
+   Gatekeeper. Do not disable system security; use a trusted signed release.
+8. Check license.txt. All rights reserved; official installers may be used but not redistributed.
+

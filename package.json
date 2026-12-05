@@ -1,0 +1,37 @@
+{
+  "name": "video-encoder-studio",
+  "version": "6.9.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node check-syntax.js",
+    "test": "node production-test.js && node subtitle-test.js && node layer-test.js && node smart-test.js && node watermark-test.js && node project-ipc-test.js",
+    "dist:win": "electron-builder --config electron-builder.cjs --win nsis --x64 --publish never",
+    "dist:mac": "electron-builder --config electron-builder.cjs --mac dmg --arm64 --x64 --publish never",
+    "dist:linux": "electron-builder --config electron-builder.cjs --linux AppImage deb --x64 --publish never",
+    "dist:linux:deb": "electron-builder --config electron-builder.cjs --linux deb --x64 --publish never",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:ui": "electron scripts/ui-smoke.cjs",
+    "check:release": "node scripts/check-release.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "prettier": "3.10.2"
+  },
+  "productName": "Encoder Studio",
+  "description": "Offline video encoding, subtitle and watermark workspace",
+  "author": {
+    "name": "Encoder Studio"
+  },
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mratom1/encoder-studio.git"
+  },
+  "homepage": "https://github.com/mratom1/encoder-studio",
+  "overrides": {
+    "tar": "8.1.3"
+  }
+}

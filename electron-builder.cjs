@@ -1,0 +1,64 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const root = __dirname;
+fs.writeFileSync(
+  path.join(root, 'installer-notice.txt'),
+  fs.readFileSync(path.join(root, 'license.txt'), 'utf8') +
+    '\n\n' +
+    fs.readFileSync(path.join(root, 'before_install.txt'), 'utf8'),
+);
+const extra = [
+  { from: 'license.txt', to: 'license.txt' },
+  { from: 'before_install.txt', to: 'before_install.txt' },
+];
+// Optional external tool distribution. Supply the correctly licensed binary
+// pair and required notices/source materials for the selected target first.
+if (process.env.ENCODER_FFMPEG_DIR) {
+  const dir = path.resolve(process.env.ENCODER_FFMPEG_DIR);
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory())
+    throw Error('ENCODER_FFMPEG_DIR must be a directory');
+  extra.push({ from: dir, to: 'ffmpeg' });
+}
+module.exports = {
+  appId: 'local.encoderstudio.desktop',
+  productName: 'Encoder Studio',
+  directories: { output: 'dist' },
+  asar: true,
+  files: [
+    '*.js',
+    '*.html',
+    '*.css',
+    'package.json',
+    'README.md',
+    '!*-test.js',
+    '!check-syntax.js',
+    '!build-deb.js',
+  ],
+  extraResources: extra,
+  artifactName: 'EncoderStudio-${version}-${os}-${arch}.${ext}',
+  win: { target: [{ target: 'nsis', arch: ['x64'] }] },
+  nsis: {
+    oneClick: false,
+    perMachine: false,
+    allowToChangeInstallationDirectory: true,
+    license: 'installer-notice.txt',
+    createDesktopShortcut: true,
+    createStartMenuShortcut: true,
+    shortcutName: 'Encoder Studio',
+  },
+  mac: { target: ['dmg'], category: 'public.app-category.video', hardenedRuntime: true },
+  dmg: {
+    contents: [
+      { x: 130, y: 160, type: 'file' },
+      { x: 410, y: 160, type: 'link', path: '/Applications' },
+      { x: 130, y: 300, type: 'file', path: path.join(root, 'license.txt') },
+      { x: 410, y: 300, type: 'file', path: path.join(root, 'before_install.txt') },
+    ],
+  },
+  linux: {
+    target: ['AppImage', 'deb'],
+    category: 'AudioVideo',
+    maintainer: 'mratom1 <mratom1@users.noreply.github.com>',
+  },
+  publish: null,
+};

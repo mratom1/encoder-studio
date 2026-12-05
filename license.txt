@@ -1,0 +1,20 @@
+Encoder Studio
+Copyright (c) 2026 mratom1. All rights reserved.
+
+The source code is publicly available for inspection. No permission is
+granted to copy, modify, redistribute, sublicense, or sell this software
+or derivative works without prior written permission from the owner,
+except as required by applicable law or the hosting platform's terms.
+
+You may download and run unmodified official release installers for your
+own use. This permission does not include redistribution of the installers.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW,
+THE OWNER IS NOT LIABLE FOR CLAIMS, DAMAGES OR OTHER LIABILITY ARISING
+FROM THE SOFTWARE OR ITS USE.
+
+Third-party components remain under their respective licenses. Electron,
+Chromium and Node.js license notices are included in packaged releases.
+FFmpeg and fonts are not bundled and are not covered by these terms.
