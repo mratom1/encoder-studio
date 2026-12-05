@@ -52,6 +52,9 @@ cmake --install "$work/zlib-build"
 find "$prefix/lib" -type f \( -name '*.so*' -o -name '*.dylib' -o -name '*.dll.a' \) -delete
 
 (cd "$work/x264" && ./configure --prefix="$prefix" --enable-static --enable-pic --disable-cli --disable-opencl && make -j"$jobs" && make install)
+# x265 4.1 requests policies removed by CMake 4. The source bundle includes
+# this deterministic compatibility edit as part of the build recipe.
+perl -pi -e 's/(cmake_policy\(SET CMP00(?:25|54)) OLD\)/$1 NEW)/' "$work/x265/source/CMakeLists.txt"
 cmake -S "$work/x265/source" -B "$work/x265-build" -G 'Unix Makefiles' -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" -DENABLE_SHARED=OFF -DENABLE_CLI=OFF -DENABLE_ASSEMBLY=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build "$work/x265-build" --parallel "$jobs"
 cmake --install "$work/x265-build"
