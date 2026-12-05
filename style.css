@@ -1009,6 +1009,11 @@ footer {
 .is-encoding .gradient-fill {
   animation: encoding-gradient 2.4s linear infinite;
 }
+/* The dashboard is the single source of truth while an export is running. Keep
+   the footer status text for accessibility, but don't render a second bar. */
+body.is-encoding footer .gradient-track.footer-progress {
+  display: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .is-encoding .gradient-fill {
     animation: none;

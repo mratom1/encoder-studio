@@ -186,6 +186,17 @@ ipcMain.handle('export', async (_, d) => {
     lastGpu = 0,
     phase = '';
   try {
+    // Keep GPU selection automatic even for callers that bypass the renderer's
+    // smart-plan pass (API tests, older saved projects, or future frontends).
+    // Detection is a short null encode and the engine still falls back to CPU
+    // if the selected hardware encoder fails for this particular input.
+    if (d.gpu && d.mode !== 'lossless' && !d.encoder) {
+      const detected = await require('./smart').detect(d.codec, {
+        onProcess: track,
+        cancelled: () => cancelled,
+      });
+      d.encoder = detected[0] || null;
+    }
     return await engine.encode(d, {
       raster,
       onProcess: track,

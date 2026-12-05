@@ -51,8 +51,11 @@
       if (Number.isFinite(m.estimatedBytes))
         put('dashSize', (m.estimatedBytes / 1e6).toFixed(1) + ' MB');
       if (v.gpu) {
-        put('dashGpu', Number.isFinite(v.gpu.usage) ? v.gpu.usage + '%' : 'Unavailable');
-        put('dashTemp', Number.isFinite(v.gpu.temp) ? v.gpu.temp + '°C' : 'Unavailable');
+        put(
+          'dashGpu',
+          Number.isFinite(v.gpu.usage) ? v.gpu.usage + '%' : v.gpu.active ? 'Active' : 'Unavailable',
+        );
+        put('dashTemp', Number.isFinite(v.gpu.temp) ? v.gpu.temp + '°C' : v.gpu.active ? '—' : 'Unavailable');
       }
     },
     finish(result) {
