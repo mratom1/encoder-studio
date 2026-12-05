@@ -1,6 +1,12 @@
 const { contextBridge, ipcRenderer } = require('electron');
+let appVersion = '6.9.0';
+try {
+  appVersion = require('./package.json').version || appVersion;
+} catch {
+  // Keep the bridge available in stripped/dev preload contexts.
+}
 contextBridge.exposeInMainWorld('studio', {
-  version: require('./package.json').version,
+  version: appVersion,
   recentProjects: () => ipcRenderer.invoke('recent-projects'),
   openRecent: (p) => ipcRenderer.invoke('recent-open', p),
   removeRecent: (p) => ipcRenderer.invoke('recent-remove', p),
