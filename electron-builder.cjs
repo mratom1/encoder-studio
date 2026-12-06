@@ -27,6 +27,7 @@ const extra = [
 module.exports = {
   appId: 'local.encoderstudio.desktop',
   productName: 'Encoder Studio',
+  icon: path.join(root, 'assets', 'icon.ico'),
   ...(process.env.ELECTRON_DIST ? { electronDist: process.env.ELECTRON_DIST } : {}),
   directories: { output: process.env.ENCODER_DIST_DIR || 'dist' },
   asar: true,
