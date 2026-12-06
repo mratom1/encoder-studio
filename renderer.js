@@ -994,7 +994,9 @@ $('export').onclick = async () => {
     recordExport(job, 'Completed', r);
     $('progress').value = 100;
     status(`Saved ${(r.size / 1e6).toFixed(2)} MB · ${r.report}`);
+    window.encodingDashboard.clear();
     $('progress').value = 0;
+    status('Ready to encode');
     alert('Export complete\n' + r.report);
   } catch (e) {
     window.encodingDashboard.stop(stopping);

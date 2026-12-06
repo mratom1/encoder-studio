@@ -573,7 +573,7 @@ main[inert] .layers {
   backdrop-filter: blur(1.5px);
 }
 .export-locked::after {
-  content: 'Encoding — editing locked';
+  content: 'Encoding';
   display: grid;
   place-items: center;
   padding: 24px;

@@ -10,6 +10,11 @@
     $(id).textContent = v;
   }
   window.encodingDashboard = {
+    clear() {
+      dash.hidden = true;
+      $('dashBar').value = 0;
+      last = '';
+    },
     reset(job) {
       dash.hidden = false;
       last = '';

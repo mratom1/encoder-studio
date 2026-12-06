@@ -340,6 +340,123 @@ textarea:focus-visible {
     transition: none !important;
   }
 }
+
+/* Appearance presets are full-surface themes, not just accent swatches. */
+:root {
+  --theme-bg: #101116;
+  --theme-surface: #191b24;
+  --theme-surface-2: #151720;
+  --theme-control: #262731;
+  --theme-control-hover: #353440;
+  --theme-canvas: #0b0c10;
+  --theme-text: #eeedf5;
+  --theme-primary: #b5a1f4;
+  --theme-primary-text: #211936;
+}
+:root[data-appearance='classic'] {
+  --theme-bg: #dfe5eb;
+  --theme-surface: #f5f7f9;
+  --theme-surface-2: #e9eef3;
+  --theme-control: #d8e0e8;
+  --theme-control-hover: #c7d3df;
+  --theme-canvas: #cbd5df;
+  --theme-text: #1e2935;
+  --theme-primary: #4f79a8;
+  --theme-primary-text: #fff;
+}
+:root[data-appearance='midnight'] {
+  --theme-bg: #070b14;
+  --theme-surface: #0f1728;
+  --theme-surface-2: #111d32;
+  --theme-control: #172641;
+  --theme-control-hover: #203456;
+  --theme-canvas: #050913;
+  --theme-text: #e6efff;
+  --theme-primary: #5ba8ff;
+  --theme-primary-text: #07111f;
+}
+:root[data-appearance='nord'] {
+  --theme-bg: #202833;
+  --theme-surface: #2e3948;
+  --theme-surface-2: #273241;
+  --theme-control: #3a4859;
+  --theme-control-hover: #485a6e;
+  --theme-canvas: #1b2430;
+  --theme-text: #eceff4;
+  --theme-primary: #88c0d0;
+  --theme-primary-text: #1f2a35;
+}
+:root[data-appearance='pastel'] {
+  --theme-bg: #f4edf7;
+  --theme-surface: #fff8fc;
+  --theme-surface-2: #f7eaf4;
+  --theme-control: #ead9e9;
+  --theme-control-hover: #dec7df;
+  --theme-canvas: #eadfea;
+  --theme-text: #382b3d;
+  --theme-primary: #c487b9;
+  --theme-primary-text: #fff;
+}
+:root[data-appearance='sakura'] {
+  --theme-bg: #2a1821;
+  --theme-surface: #3c222f;
+  --theme-surface-2: #321c28;
+  --theme-control: #583044;
+  --theme-control-hover: #70405a;
+  --theme-canvas: #21131a;
+  --theme-text: #fff0f5;
+  --theme-primary: #e99bb8;
+  --theme-primary-text: #3b1c2a;
+}
+body,
+header,
+footer {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+header,
+footer {
+  border-color: var(--line);
+}
+.workspace,
+aside,
+#encodingDashboard {
+  background: var(--theme-surface);
+  border-color: var(--line);
+}
+.viewport,
+#stage {
+  background: var(--theme-canvas);
+  border-color: var(--line);
+}
+.transport,
+.dash-grid > div {
+  background: var(--theme-surface-2);
+  border-color: var(--line);
+}
+button {
+  background: var(--theme-control);
+  color: var(--theme-text);
+  border-color: var(--line);
+}
+button:hover:not(:disabled) {
+  background: var(--theme-control-hover);
+}
+.primary,
+#play {
+  background: var(--theme-primary);
+  color: var(--theme-primary-text);
+}
+.field input,
+.field select,
+.appearance-picker select {
+  background: var(--theme-surface-2);
+  color: var(--theme-text);
+  border-color: var(--line);
+}
+.primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
 @media (max-height: 780px) {
   .empty-symbol,
   .empty-content small,
