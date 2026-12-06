@@ -18,6 +18,6 @@ The GitHub workflow runs syntax, formatting, regression and Electron renderer ch
 
 FFmpeg is external by default. ENCODER_FFMPEG_DIR is only for independently reviewed binary distributions with their required third-party notices and source obligations. Do not commit binaries, credentials or certificates.
 
-Current installers are unsigned; macOS builds are not notarized. Release signing requires the owner's Windows signing identity and Apple Developer credentials. No automatic updater is configured.
+Current installers are unsigned; macOS builds are not notarized. Release signing requires the owner's Windows signing identity and Apple Developer credentials. The About tab provides an on-demand, read-only check against the public GitHub Releases API; updates are downloaded and installed from the release installer by the user.
 
 The Linux maintainer uses the repository owner's GitHub noreply address; issues are handled through the public repository.

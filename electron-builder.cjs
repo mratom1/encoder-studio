@@ -25,9 +25,12 @@ const extra = [
   extra.push({ from: dir, to: 'ffmpeg' });
 }
 module.exports = {
-  appId: 'local.encoderstudio.desktop',
+  // Keep the desktop installer identity aligned with the Microsoft Store package.
+  appId: 'Mr.Atom.EncoderStudio',
   productName: 'Encoder Studio',
-  icon: path.join(root, 'assets', 'icon.ico'),
+  // Use the full-resolution source so electron-builder generates crisp
+  // multi-size Windows shortcut icons instead of reusing a single 32px layer.
+  icon: path.join(root, 'assets', 'icon.png'),
   ...(process.env.ELECTRON_DIST ? { electronDist: process.env.ELECTRON_DIST } : {}),
   directories: { output: process.env.ENCODER_DIST_DIR || 'dist' },
   asar: true,
@@ -57,7 +60,13 @@ module.exports = {
   },
   nsis: {
     oneClick: false,
+    // Keep the EXE install location aligned with the existing Store/desktop
+    // shortcut under Program Files, so upgrades refresh the same shortcut.
+    // Show the standard install-mode page so users can choose per-user or
+    // per-machine installation. Keep per-machine selected by default for
+    // upgrades, while preserving the original choice flow.
     perMachine: false,
+    selectPerMachineByDefault: true,
     allowToChangeInstallationDirectory: true,
     license: 'installer-notice.txt',
     createDesktopShortcut: true,

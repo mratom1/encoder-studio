@@ -1,6 +1,6 @@
 [package]
 name = "encoder-core"
-version = "6.9.0"
+version = "6.9.1"
 edition = "2024"
 publish = false
 license-file = "LICENSE"

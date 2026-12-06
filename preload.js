@@ -1,5 +1,5 @@
 const { contextBridge, ipcRenderer } = require('electron');
-let appVersion = '6.9.0';
+let appVersion = '6.9.1';
 try {
   appVersion = require('./package.json').version || appVersion;
 } catch {
@@ -7,6 +7,8 @@ try {
 }
 contextBridge.exposeInMainWorld('studio', {
   version: appVersion,
+  checkForUpdates: () => ipcRenderer.invoke('check-for-updates'),
+  openExternal: (url) => ipcRenderer.invoke('open-external', url),
   recentProjects: () => ipcRenderer.invoke('recent-projects'),
   openRecent: (p) => ipcRenderer.invoke('recent-open', p),
   removeRecent: (p) => ipcRenderer.invoke('recent-remove', p),

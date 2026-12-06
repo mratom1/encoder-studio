@@ -1,6 +1,6 @@
 Encoder Studio
-Release version: 6.9.0
-Copyright (c) 2026 mratom1. All rights reserved.
+Release version: 6.9.1
+Copyright (c) 2026 Mr. Atom. All rights reserved.
 
 The source code is publicly available for inspection. No permission is
 granted to copy, modify, redistribute, sublicense, or sell this software

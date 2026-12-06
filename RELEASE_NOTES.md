@@ -1,4 +1,4 @@
-## Encoder Studio 6.9.0
+## Encoder Studio 6.9.1
 
 - Refined studio interface with clearer hierarchy, a useful empty state, consistent controls and keyboard focus indicators.
 - Fixed APNG watermark exports that could stall during looping. APNG is normalized into a temporary lossless animation with alpha preserved.

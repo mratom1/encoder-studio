@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id),
   api = window.studio;
 const appearance = $('appearance');
-if ($('appVersion')) $('appVersion').textContent = api?.version || '6.9.0';
+if ($('appVersion')) $('appVersion').textContent = api?.version || '6.9.1';
 const savedAppearance = localStorage.getItem('encoder-studio-appearance') || 'dark';
 document.documentElement.dataset.appearance = savedAppearance;
 if (appearance) {
@@ -210,10 +210,36 @@ function inspector() {
   if (tab === 'about') {
     p.append(el('div', 'about-panel'));
     const panel = p.lastElementChild;
-    const icon = el('div', 'about-icon', '▶');
+    const icon = el('img', 'about-icon');
+    icon.src = 'assets/icon.png';
+    icon.alt = 'Encoder Studio';
     panel.append(icon);
     panel.append(el('h2', 'about-title', 'Encoder Studio'));
-    panel.append(el('p', 'about-version', 'App Version ' + (api?.version || '6.9.0')));
+    panel.append(el('p', 'about-version', 'App Version ' + (api?.version || '6.9.1')));
+    const updateStatus = el('p', 'help update-status', 'Checking GitHub Releases is optional and only runs when requested.');
+    panel.append(updateStatus);
+    const updateButton = button(panel, 'Check for updates', async () => {
+      updateButton.disabled = true;
+      updateStatus.textContent = 'Checking GitHub Releases…';
+      try {
+        const result = await api.checkForUpdates();
+        panel.querySelector('.update-release-button')?.remove();
+        if (!result.ok) {
+          updateStatus.textContent = result.message || 'Could not check GitHub Releases.';
+        } else if (result.available) {
+          updateStatus.textContent = `Version ${result.latest} is available.`;
+          const open = button(panel, 'Open GitHub release', () => api.openExternal(result.url));
+          open.classList.add('primary', 'update-release-button');
+        } else {
+          updateStatus.textContent = `You are up to date (${result.current}).`;
+        }
+      } catch (error) {
+        updateStatus.textContent = 'Could not check GitHub Releases. Try again later.';
+      } finally {
+        updateButton.disabled = false;
+      }
+    });
+    updateButton.classList.add('update-button');
     panel.append(
       el(
         'p',

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, net } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const engine = require('./engine');
@@ -10,6 +10,8 @@ let win,
   cancelled = false;
 const allowed = new Set();
 const active = new Set();
+const GITHUB_RELEASES_URL = 'https://api.github.com/repos/mratom1/encoder-studio/releases/latest';
+const GITHUB_RELEASE_PAGE = 'https://github.com/mratom1/encoder-studio/releases';
 function stop(p) {
   if (p && p.exitCode === null && p.signalCode === null) {
     try {
@@ -69,6 +71,61 @@ app.on('window-all-closed', () => {
   stop(previewProc);
   cancelExport();
   app.quit();
+});
+function compareVersions(a, b) {
+  const left = String(a).replace(/^v/i, '').split('.').map((n) => Number.parseInt(n, 10) || 0);
+  const right = String(b).replace(/^v/i, '').split('.').map((n) => Number.parseInt(n, 10) || 0);
+  for (let i = 0; i < 3; i++) {
+    if ((left[i] || 0) !== (right[i] || 0)) return (left[i] || 0) - (right[i] || 0);
+  }
+  return 0;
+}
+ipcMain.handle('check-for-updates', async () => {
+  const current = require('./package.json').version;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const request = typeof net.fetch === 'function' ? net.fetch.bind(net) : fetch;
+    const response = await request(GITHUB_RELEASES_URL, {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'EncoderStudio/' + current },
+      signal: controller.signal,
+    });
+    if (response.status === 404)
+      return { ok: false, current, reason: 'no-release', message: 'No public GitHub release has been published yet.' };
+    if (!response.ok)
+      return { ok: false, current, reason: 'github', message: `GitHub returned HTTP ${response.status}.` };
+    const release = await response.json();
+    const tag = String(release.tag_name || '').replace(/^v/i, '');
+    if (!tag) throw Error('Latest release has no version tag');
+    return {
+      ok: true,
+      current,
+      latest: tag,
+      available: compareVersions(tag, current) > 0,
+      name: release.name || `Encoder Studio ${tag}`,
+      notes: release.body || '',
+      url: release.html_url || GITHUB_RELEASE_PAGE,
+      publishedAt: release.published_at || null,
+      assets: Array.isArray(release.assets)
+        ? release.assets.map((asset) => ({ name: asset.name, url: asset.browser_download_url }))
+        : [],
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      current,
+      reason: error?.name === 'AbortError' ? 'timeout' : 'network',
+      message: 'GitHub could not be reached. Check your connection and try again.',
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+});
+ipcMain.handle('open-external', async (_, url) => {
+  if (typeof url !== 'string' || !/^https:\/\/(github\.com|objects\.githubusercontent\.com)\//i.test(url))
+    throw Error('External link blocked');
+  await shell.openExternal(url);
+  return true;
 });
 ipcMain.handle('pick', async (_, kind, options) => {
   if (kind === 'output') {

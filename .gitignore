@@ -8,6 +8,19 @@ artifacts/
 .DS_Store
 Thumbs.db
 installer-notice.txt
+MICROSOFT_STORE_SUBMISSION_REQUIREMENTS.md
 vendor/
 .build/
 native/target/
+
+# Microsoft Store / package signing secrets — never commit these
+.store/
+.store-credentials/
+store-credentials.*
+store-key.*
+publisher-key.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer

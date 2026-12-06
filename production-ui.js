@@ -15,6 +15,36 @@ function stored(key, fallback) {
 function store(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
+function askText(label) {
+  return new Promise((resolve) => {
+    const dialog = el('dialog', 'cue-editor text-input-dialog');
+    const title = el('h3', '', label);
+    const input = el('input');
+    input.type = 'text';
+    input.autocomplete = 'off';
+    input.placeholder = 'Enter a name';
+    const actions = el('div', 'text-input-actions');
+    const cancel = button(actions, 'Cancel', () => finish(null));
+    const save = button(actions, 'Save', () => finish(input.value.trim() || null));
+    save.classList.add('primary');
+    dialog.append(title, input, actions);
+    document.body.append(dialog);
+    let settled = false;
+    function finish(value) {
+      if (settled) return;
+      settled = true;
+      dialog.close();
+      dialog.remove();
+      resolve(value);
+    }
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      finish(null);
+    }, { once: true });
+    dialog.showModal();
+    input.focus();
+  });
+}
 function projectData(src = d) {
   const p = structuredClone(src);
   for (const k of [
@@ -429,8 +459,8 @@ function openProduction(initial = 'project') {
         ['watermark', 'Save watermark preset'],
         ['global', 'Save global preset'],
       ])
-        btn(body, label, () => {
-          let name = prompt('Preset name');
+        btn(body, label, async () => {
+          let name = await askText('Preset name');
           if (!name?.trim()) return;
           let p = stored(PROD_KEYS.presets, []);
           p.push({ id: crypto.randomUUID(), name: name.trim(), kind, data: presetManifest(kind) });

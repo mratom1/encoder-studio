@@ -42,10 +42,20 @@ footer {
   margin-top: 3px;
 }
 .mark {
-  background: #7866f4;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  padding: 13px;
-  color: white;
+  object-fit: contain;
+  display: block;
+  box-shadow: 0 5px 18px #7465ff35;
+}
+.empty-symbol {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  object-fit: contain;
+  box-shadow: 0 12px 30px #7465ff35;
 }
 .headright {
   color: #aab1c1;
@@ -295,15 +305,11 @@ aside {
   padding: 18px 8px 28px;
 }
 .about-icon {
-  display: grid;
-  place-items: center;
   width: 72px;
   height: 72px;
   margin: 4px 0 16px;
   border-radius: 20px;
-  background: linear-gradient(145deg, #7967f6, #4ec8ef);
-  color: #fff;
-  font-size: 34px;
+  object-fit: contain;
   box-shadow: 0 10px 30px #6253e84d;
 }
 .about-title {
@@ -314,6 +320,16 @@ aside {
   margin: 7px 0 14px;
   color: var(--muted);
   font-size: 13px;
+}
+.update-status {
+  margin: 2px 0 8px;
+  min-height: 38px;
+  max-width: 290px;
+}
+.update-button,
+.update-release-button {
+  width: 100%;
+  margin-top: 4px;
 }
 .about-description {
   max-width: 290px;
@@ -866,6 +882,22 @@ main[inert] .layers {
 .production-body h3 {
   margin: 8px 0;
 }
+.text-input-dialog {
+  width: min(420px, 88vw);
+}
+.text-input-dialog h3 {
+  margin: 0 0 14px;
+}
+.text-input-dialog input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+}
+.text-input-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
 #projectTools {
   white-space: nowrap;
 }
@@ -887,7 +919,6 @@ header {
   padding: 14px 24px;
 }
 .brand .mark {
-  background: linear-gradient(145deg, #9b75ff, #6357e9 65%, #4bb7dc);
   box-shadow: 0 5px 18px #7465ff35;
 }
 .brand strong {

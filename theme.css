@@ -457,6 +457,42 @@ button:hover:not(:disabled) {
 .primary:hover:not(:disabled) {
   filter: brightness(1.08);
 }
+/* Keep secondary copy readable on the light appearances. */
+:root[data-appearance='classic'],
+:root[data-appearance='pastel'] {
+  --line: #c4ccd5;
+  --muted: #52606d;
+}
+:root[data-appearance='classic'] .headright,
+:root[data-appearance='classic'] .appearance-picker,
+:root[data-appearance='classic'] #projectTools,
+:root[data-appearance='classic'] .filebar small,
+:root[data-appearance='classic'] .layershead,
+:root[data-appearance='classic'] .layershead span,
+:root[data-appearance='classic'] .previewhead,
+:root[data-appearance='classic'] p.help,
+:root[data-appearance='classic'] .empty-content small,
+:root[data-appearance='classic'] .empty-content p,
+:root[data-appearance='classic'] .empty-formats,
+:root[data-appearance='classic'] .brand small,
+:root[data-appearance='pastel'] .headright,
+:root[data-appearance='pastel'] .appearance-picker,
+:root[data-appearance='pastel'] #projectTools,
+:root[data-appearance='pastel'] .filebar small,
+:root[data-appearance='pastel'] .layershead,
+:root[data-appearance='pastel'] .layershead span,
+:root[data-appearance='pastel'] .previewhead,
+:root[data-appearance='pastel'] p.help,
+:root[data-appearance='pastel'] .empty-content small,
+:root[data-appearance='pastel'] .empty-content p,
+:root[data-appearance='pastel'] .empty-formats,
+:root[data-appearance='pastel'] .brand small {
+  color: #52606d;
+}
+:root[data-appearance='classic'] .empty-content h1,
+:root[data-appearance='pastel'] .empty-content h1 {
+  color: #1e2935;
+}
 @media (max-height: 780px) {
   .empty-symbol,
   .empty-content small,
