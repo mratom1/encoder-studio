@@ -46,10 +46,12 @@ module.exports = {
   artifactName: 'EncoderStudio-${version}-${os}-${arch}.${ext}',
   win: { target: [{ target: 'nsis', arch: ['x64'] }] },
   appx: {
-    identityName: 'EncoderStudio',
+    identityName: 'Mr.Atom.EncoderStudio',
     applicationId: 'EncoderStudio',
     displayName: 'Encoder Studio',
-    publisherDisplayName: 'Encoder Studio',
+    // Microsoft Store publisher display name must match the Partner Center account.
+    publisherDisplayName: 'Mr. Atom',
+    publisher: 'CN=44561569-28F6-4FCB-9F86-9A2F3822E5FF',
     backgroundColor: '#101116',
     languages: ['en-US'],
   },
