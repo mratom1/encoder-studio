@@ -44,10 +44,13 @@ jobs:
             mingw-w64-x86_64-pkgconf
       - name: Install macOS build tools
         if: runner.os == 'macOS'
-        run: brew install nasm pkg-config
+        run: brew install nasm pkg-config ffmpeg
       - name: Install Linux build tools
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y build-essential cmake nasm pkg-config xvfb libfuse2
+        run: sudo apt-get update && sudo apt-get install -y build-essential cmake nasm pkg-config xvfb libfuse2 ffmpeg
+      - name: Select Unix FFmpeg package
+        if: runner.os != 'Windows'
+        run: echo "ENCODER_USE_SYSTEM_FFMPEG=1" >> "$GITHUB_ENV"
       - name: Build bundled media tools (Windows)
         if: runner.os == 'Windows'
         shell: msys2 {0}

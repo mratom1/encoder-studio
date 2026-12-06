@@ -73,8 +73,14 @@ app.on('window-all-closed', () => {
   app.quit();
 });
 function compareVersions(a, b) {
-  const left = String(a).replace(/^v/i, '').split('.').map((n) => Number.parseInt(n, 10) || 0);
-  const right = String(b).replace(/^v/i, '').split('.').map((n) => Number.parseInt(n, 10) || 0);
+  const left = String(a)
+    .replace(/^v/i, '')
+    .split('.')
+    .map((n) => Number.parseInt(n, 10) || 0);
+  const right = String(b)
+    .replace(/^v/i, '')
+    .split('.')
+    .map((n) => Number.parseInt(n, 10) || 0);
   for (let i = 0; i < 3; i++) {
     if ((left[i] || 0) !== (right[i] || 0)) return (left[i] || 0) - (right[i] || 0);
   }
@@ -91,9 +97,19 @@ ipcMain.handle('check-for-updates', async () => {
       signal: controller.signal,
     });
     if (response.status === 404)
-      return { ok: false, current, reason: 'no-release', message: 'No public GitHub release has been published yet.' };
+      return {
+        ok: false,
+        current,
+        reason: 'no-release',
+        message: 'No public GitHub release has been published yet.',
+      };
     if (!response.ok)
-      return { ok: false, current, reason: 'github', message: `GitHub returned HTTP ${response.status}.` };
+      return {
+        ok: false,
+        current,
+        reason: 'github',
+        message: `GitHub returned HTTP ${response.status}.`,
+      };
     const release = await response.json();
     const tag = String(release.tag_name || '').replace(/^v/i, '');
     if (!tag) throw Error('Latest release has no version tag');
@@ -122,7 +138,10 @@ ipcMain.handle('check-for-updates', async () => {
   }
 });
 ipcMain.handle('open-external', async (_, url) => {
-  if (typeof url !== 'string' || !/^https:\/\/(github\.com|objects\.githubusercontent\.com)\//i.test(url))
+  if (
+    typeof url !== 'string' ||
+    !/^https:\/\/(github\.com|objects\.githubusercontent\.com)\//i.test(url)
+  )
     throw Error('External link blocked');
   await shell.openExternal(url);
   return true;

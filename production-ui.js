@@ -37,10 +37,14 @@ function askText(label) {
       dialog.remove();
       resolve(value);
     }
-    dialog.addEventListener('cancel', (event) => {
-      event.preventDefault();
-      finish(null);
-    }, { once: true });
+    dialog.addEventListener(
+      'cancel',
+      (event) => {
+        event.preventDefault();
+        finish(null);
+      },
+      { once: true },
+    );
     dialog.showModal();
     input.focus();
   });

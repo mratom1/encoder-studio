@@ -604,7 +604,9 @@ main[inert] .layers {
   font-size: clamp(24px, 3.2vw, 48px);
   font-weight: 650;
   letter-spacing: -0.02em;
-  text-shadow: 0 2px 18px #000, 0 0 40px #7967f688;
+  text-shadow:
+    0 2px 18px #000,
+    0 0 40px #7967f688;
 }
 
 .previewhead {

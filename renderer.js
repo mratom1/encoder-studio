@@ -216,7 +216,11 @@ function inspector() {
     panel.append(icon);
     panel.append(el('h2', 'about-title', 'Encoder Studio'));
     panel.append(el('p', 'about-version', 'App Version ' + (api?.version || '6.9.1')));
-    const updateStatus = el('p', 'help update-status', 'Checking GitHub Releases is optional and only runs when requested.');
+    const updateStatus = el(
+      'p',
+      'help update-status',
+      'Checking GitHub Releases is optional and only runs when requested.',
+    );
     panel.append(updateStatus);
     const updateButton = button(panel, 'Check for updates', async () => {
       updateButton.disabled = true;

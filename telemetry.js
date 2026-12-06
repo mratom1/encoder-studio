@@ -8,12 +8,16 @@ function parse(text) {
 function readGpu(encoder) {
   const hardware = /_(?:nvenc|qsv|amf)$/.test(encoder || '');
   return new Promise((resolve) => {
-    if (!/_nvenc$/.test(encoder || '')) return resolve({ usage: null, temp: null, active: hardware });
+    if (!/_nvenc$/.test(encoder || ''))
+      return resolve({ usage: null, temp: null, active: hardware });
     execFile(
       'nvidia-smi',
       ['--query-gpu=utilization.gpu,temperature.gpu', '--format=csv,noheader,nounits'],
       { windowsHide: true, timeout: 1500 },
-      (e, out) => resolve(e ? { usage: null, temp: null, active: hardware } : { ...parse(out), active: hardware }),
+      (e, out) =>
+        resolve(
+          e ? { usage: null, temp: null, active: hardware } : { ...parse(out), active: hardware },
+        ),
     );
   });
 }

@@ -58,9 +58,16 @@
       if (v.gpu) {
         put(
           'dashGpu',
-          Number.isFinite(v.gpu.usage) ? v.gpu.usage + '%' : v.gpu.active ? 'Active' : 'Unavailable',
+          Number.isFinite(v.gpu.usage)
+            ? v.gpu.usage + '%'
+            : v.gpu.active
+              ? 'Active'
+              : 'Unavailable',
         );
-        put('dashTemp', Number.isFinite(v.gpu.temp) ? v.gpu.temp + '°C' : v.gpu.active ? '—' : 'Unavailable');
+        put(
+          'dashTemp',
+          Number.isFinite(v.gpu.temp) ? v.gpu.temp + '°C' : v.gpu.active ? '—' : 'Unavailable',
+        );
       }
     },
     finish(result) {

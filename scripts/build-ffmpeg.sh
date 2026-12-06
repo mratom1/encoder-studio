@@ -10,6 +10,26 @@ output="$root/vendor/ffmpeg"
 mkdir -p "$work/sources" "$prefix" "$output/licenses" "$root/artifacts"
 jobs="${BUILD_JOBS:-4}"
 
+# GitHub's macOS/Linux runners already provide a maintained FFmpeg package.
+# Use it for CI packaging on Unix; Windows continues to use the reproducible
+# source build below. The installer still bundles the binaries and notices.
+if [[ "${ENCODER_USE_SYSTEM_FFMPEG:-0}" == "1" ]]; then
+  command -v ffmpeg >/dev/null 2>&1 || { echo 'ffmpeg is required'; exit 1; }
+  command -v ffprobe >/dev/null 2>&1 || { echo 'ffprobe is required'; exit 1; }
+  cp "$(command -v ffmpeg)" "$output/ffmpeg"
+  cp "$(command -v ffprobe)" "$output/ffprobe"
+  cat > "$work/system-ffmpeg-notice.txt" <<'NOTICE'
+This CI package uses the FFmpeg and FFprobe binaries supplied by the runner's
+official package manager. Obtain corresponding source and license notices from
+the package manager's FFmpeg package before redistribution.
+NOTICE
+  tar -czf "$root/artifacts/FFmpeg-corresponding-source.tar.gz" -C "$work" system-ffmpeg-notice.txt
+  "$output/ffmpeg" -version > "$output/version.txt"
+  "$output/ffprobe" -version >> "$output/version.txt"
+  echo "Runner-provided FFmpeg and FFprobe bundled successfully."
+  exit 0
+fi
+
 fetch() {
   local name="$1" url="$2" expected="$3"
   local archive="$work/sources/$name"
