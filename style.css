@@ -281,6 +281,12 @@ aside {
   overflow: auto;
   flex: 1;
 }
+#inspector > button.pick {
+  margin-bottom: 7px;
+}
+#inspector > button.pick + button.pick {
+  margin-top: 1px;
+}
 .about-panel {
   display: flex;
   flex-direction: column;
