@@ -44,6 +44,14 @@ module.exports = {
   extraResources: extra,
   artifactName: 'EncoderStudio-${version}-${os}-${arch}.${ext}',
   win: { target: [{ target: 'nsis', arch: ['x64'] }] },
+  appx: {
+    identityName: 'EncoderStudio',
+    applicationId: 'EncoderStudio',
+    displayName: 'Encoder Studio',
+    publisherDisplayName: 'Encoder Studio',
+    backgroundColor: '#101116',
+    languages: ['en-US'],
+  },
   nsis: {
     oneClick: false,
     perMachine: false,
