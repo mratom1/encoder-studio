@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id),
   api = window.studio;
 const appearance = $('appearance');
-if ($('appVersion')) $('appVersion').textContent = api?.version || '6.9.1';
+if ($('appVersion')) $('appVersion').textContent = api?.version || '6.9.2';
 const savedAppearance = localStorage.getItem('encoder-studio-appearance') || 'dark';
 document.documentElement.dataset.appearance = savedAppearance;
 if (appearance) {
@@ -215,7 +215,7 @@ function inspector() {
     icon.alt = 'Encoder Studio';
     panel.append(icon);
     panel.append(el('h2', 'about-title', 'Encoder Studio'));
-    panel.append(el('p', 'about-version', 'App Version ' + (api?.version || '6.9.1')));
+    panel.append(el('p', 'about-version', 'App Version ' + (api?.version || '6.9.2')));
     const updateStatus = el(
       'p',
       'help update-status',

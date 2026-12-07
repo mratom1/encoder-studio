@@ -1,6 +1,6 @@
 # Encoder Studio Privacy Policy
 
-**Effective date:** 2026-12-06
+**Effective date:** 2026-12-07
 
 Encoder Studio is an offline desktop application. It does not collect, sell,
 or transmit personal data, video files, subtitles, project files, or usage

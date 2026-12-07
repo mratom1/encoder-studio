@@ -48,7 +48,7 @@ dependencies = [
 
 [[package]]
 name = "encoder-core"
-version = "6.9.1"
+version = "6.9.2"
 dependencies = [
  "serde",
  "serde_json",

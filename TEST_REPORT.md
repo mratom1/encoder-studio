@@ -1,4 +1,4 @@
-# Validation — Encoder Studio 6.9.1
+# Validation — Encoder Studio 6.9.2
 
 ## Local Windows checks
 

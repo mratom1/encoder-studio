@@ -1,5 +1,5 @@
 const { contextBridge, ipcRenderer } = require('electron');
-let appVersion = '6.9.1';
+let appVersion = '6.9.2';
 try {
   appVersion = require('./package.json').version || appVersion;
 } catch {
