@@ -41,6 +41,7 @@ module.exports = {
     'assets/**',
     'package.json',
     'README.md',
+    'PRIVACY.md',
     '!*-test.js',
     '!check-syntax.js',
     '!build-deb.js',
