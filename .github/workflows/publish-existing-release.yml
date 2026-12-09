@@ -46,4 +46,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
-        run: gh release create "$RELEASE_TAG" release/* --verify-tag --title "Encoder Studio ${RELEASE_TAG#v}" --notes-file RELEASE_NOTES.md
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" release/* --clobber
+          else
+            gh release create "$RELEASE_TAG" release/* --verify-tag --title "Encoder Studio ${RELEASE_TAG#v}" --notes-file RELEASE_NOTES.md
+          fi
