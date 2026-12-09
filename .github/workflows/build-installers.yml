@@ -72,6 +72,12 @@ jobs:
       - name: Build Rust core
         shell: bash
         run: cargo build --release --manifest-path native/Cargo.toml
+      - name: Select built Rust core for tests
+        shell: bash
+        run: |
+          core="$GITHUB_WORKSPACE/native/target/release/encoder-core"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then core+=".exe"; fi
+          echo "ENCODER_CORE_PATH=$core" >> "$GITHUB_ENV"
       - run: npm run check
       - run: npm run format:check
       - run: npm run check:release
