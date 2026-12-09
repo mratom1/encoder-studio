@@ -20,7 +20,7 @@ jobs:
           - { os: windows-latest, target: win, arch: x64 }
           - { os: macos-latest, target: mac, arch: arm64 }
           - { os: macos-15-intel, target: mac, arch: x64 }
-          - { os: ubuntu-22.04, target: linux, arch: x64 }
+          - { os: ubuntu-24.04, target: linux, arch: x64 }
     runs-on: ${{ matrix.os }}
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
@@ -47,7 +47,7 @@ jobs:
         run: brew install nasm pkg-config ffmpeg
       - name: Install Linux build tools
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y build-essential cmake nasm pkg-config xvfb libfuse2 ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y build-essential cmake nasm pkg-config xvfb libfuse2t64 ffmpeg
       - name: Select Unix FFmpeg package
         if: runner.os != 'Windows'
         run: echo "ENCODER_USE_SYSTEM_FFMPEG=1" >> "$GITHUB_ENV"
