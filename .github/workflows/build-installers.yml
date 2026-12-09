@@ -87,7 +87,7 @@ jobs:
         run: npm run test:ui
       - name: Electron UI smoke test (Linux)
         if: runner.os == 'Linux'
-        run: xvfb-run -a npm run test:ui
+        run: xvfb-run -a npx electron --no-sandbox scripts/ui-smoke.cjs
       - name: Package native installers
         run: npx --no-install electron-builder --config electron-builder.cjs --${{ matrix.target }} --${{ matrix.arch }} --publish never
       - uses: actions/upload-artifact@v4
