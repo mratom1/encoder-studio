@@ -1,0 +1,49 @@
+name: Publish completed release artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful packaging workflow run ID
+        required: true
+        type: string
+      release_tag:
+        description: Existing version tag, for example v6.9.4
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: publish-${{ inputs.release_tag }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run_id }}
+          pattern: EncoderStudio-*
+          path: release
+          merge-multiple: true
+      - name: Verify release version
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: test "v$(node -p 'require("./package.json").version')" = "$RELEASE_TAG"
+      - name: Flatten release assets
+        working-directory: release
+        run: |
+          find . -mindepth 2 -type f -exec sh -c '
+            for file do mv "$file" "./$(basename "$file")"; done
+          ' sh {} +
+          find . -depth -type d -empty -delete
+      - name: Generate checksums
+        working-directory: release
+        run: sha256sum * > SHA256SUMS.txt
+      - name: Publish installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: gh release create "$RELEASE_TAG" release/* --verify-tag --title "Encoder Studio ${RELEASE_TAG#v}" --notes-file RELEASE_NOTES.md

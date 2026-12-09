@@ -119,6 +119,13 @@ jobs:
           pattern: EncoderStudio-*
           path: release
           merge-multiple: true
+      - name: Flatten release assets
+        working-directory: release
+        run: |
+          find . -mindepth 2 -type f -exec sh -c '
+            for file do mv "$file" "./$(basename "$file")"; done
+          ' sh {} +
+          find . -depth -type d -empty -delete
       - name: Generate checksums
         working-directory: release
         run: sha256sum * > SHA256SUMS.txt
