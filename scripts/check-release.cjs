@@ -19,5 +19,8 @@ const beforeInstall = fs.readFileSync(path.join(__dirname, '..', 'before_install
 const escapedVersion = pkg.version.replaceAll('.', '\\.');
 assert.match(nativePackage, new RegExp(`^version = "${escapedVersion}"$`, 'm'));
 assert.ok(nativeLock.includes(`name = "encoder-core"\nversion = "${pkg.version}"`));
-assert.doesNotMatch(`${license}\n${beforeInstall}`, /Release version:|ENCODER STUDIO \d+\.\d+\.\d+/);
+assert.doesNotMatch(
+  `${license}\n${beforeInstall}`,
+  /Release version:|ENCODER STUDIO \d+\.\d+\.\d+/,
+);
 console.log(`Release configuration verified: ${pkg.version}`);
