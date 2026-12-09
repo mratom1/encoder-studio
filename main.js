@@ -12,6 +12,7 @@ const allowed = new Set();
 const active = new Set();
 const GITHUB_RELEASES_URL = 'https://api.github.com/repos/mratom1/encoder-studio/releases/latest';
 const GITHUB_RELEASE_PAGE = 'https://github.com/mratom1/encoder-studio/releases';
+ipcMain.handle('app-version', () => app.getVersion());
 function stop(p) {
   if (p && p.exitCode === null && p.signalCode === null) {
     try {

@@ -1,7 +1,19 @@
 const $ = (id) => document.getElementById(id),
   api = window.studio;
+let appVersion = 'Loading…';
+function updateAppVersion(version) {
+  if (typeof version !== 'string' || !version.trim()) return;
+  appVersion = version;
+  const headerVersion = $('appVersion');
+  if (headerVersion) headerVersion.textContent = version;
+  const aboutVersion = document.querySelector('.about-version');
+  if (aboutVersion) aboutVersion.textContent = 'App Version ' + version;
+}
+api
+  ?.getVersion?.()
+  .then(updateAppVersion)
+  .catch(() => updateAppVersion('Unavailable'));
 const appearance = $('appearance');
-if ($('appVersion')) $('appVersion').textContent = api?.version || '—';
 const savedAppearance = localStorage.getItem('encoder-studio-appearance') || 'dark';
 document.documentElement.dataset.appearance = savedAppearance;
 if (appearance) {
@@ -215,7 +227,7 @@ function inspector() {
     icon.alt = 'Encoder Studio';
     panel.append(icon);
     panel.append(el('h2', 'about-title', 'Encoder Studio'));
-    panel.append(el('p', 'about-version', 'App Version ' + (api?.version || '—')));
+    panel.append(el('p', 'about-version', 'App Version ' + appVersion));
     const updateStatus = el(
       'p',
       'help update-status',

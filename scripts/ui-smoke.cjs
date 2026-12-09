@@ -28,20 +28,29 @@ app.whenReady().then(async () => {
       [1000, 700],
     ]) {
       win.setSize(width, height);
-      const result = await win.webContents
-        .executeJavaScript(`new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
+      const result = await win.webContents.executeJavaScript(`(async () => {
+        const runtimeVersion = await window.studio.getVersion();
+        for (let attempt = 0; attempt < 100 && document.getElementById('appVersion').textContent !== runtimeVersion; attempt++) {
+          await new Promise(resolve => setTimeout(resolve, 10));
+        }
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const button = document.getElementById('emptyOpen');
         const rect = button.getBoundingClientRect();
         const tabs = [...document.querySelectorAll('[data-tab]')];
         for (const tab of tabs) tab.click();
+        tabs.find(tab => tab.dataset.tab === 'about').click();
+        const versionMatches = document.getElementById('appVersion').textContent === runtimeVersion &&
+          document.querySelector('.about-version').textContent === 'App Version ' + runtimeVersion;
         tabs[0].click();
-        resolve({title: document.title, bridge: typeof window.studio, tabs: tabs.length,
+        return {title: document.title, bridge: typeof window.studio, tabs: tabs.length,
           about: tabs.some(tab => tab.dataset.tab === 'about'),
+          versionMatches,
           visible: rect.width > 0 && rect.bottom < innerHeight,
-          overflow: document.documentElement.scrollWidth > innerWidth});
-      })))`);
+          overflow: document.documentElement.scrollWidth > innerWidth};
+      })()`);
       assert.equal(result.tabs, 5);
       assert.equal(result.about, true);
+      assert.equal(result.versionMatches, true);
       assert.equal(result.bridge, 'object');
       assert.equal(result.visible, true);
       assert.equal(result.overflow, false);
