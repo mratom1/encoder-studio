@@ -1,4 +1,4 @@
-ENCODER STUDIO 6.9.2 — BEFORE INSTALLATION
+ENCODER STUDIO — BEFORE INSTALLATION
 
 1. Keep a backup of all original videos, subtitles, logos, fonts and projects.
 2. Install a compatible 64-bit operating system and a working FFmpeg/FFprobe

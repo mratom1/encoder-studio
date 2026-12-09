@@ -1,4 +1,4 @@
-# Encoder Studio 6.9.2
+# Encoder Studio
 
 A local desktop workspace for video encoding, Myanmar subtitles, animated watermarks, and verified exports.
 

@@ -1,13 +1,13 @@
 {
   "name": "video-encoder-studio",
-  "version": "6.9.2",
+  "version": "6.9.4",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "check": "node check-syntax.js",
     "test": "node production-test.js && node subtitle-test.js && node layer-test.js && node smart-test.js && node watermark-test.js && node project-ipc-test.js",
     "dist:win": "electron-builder --config electron-builder.cjs --win nsis --x64 --publish never",
-    "dist:win:store": "electron-builder --config electron-builder.cjs --win appx --x64 --publish never",
+    "dist:win:store": "node scripts/check-appx-assets.cjs && electron-builder --config electron-builder.cjs --win appx --x64 --publish never",
     "dist:mac": "electron-builder --config electron-builder.cjs --mac dmg --arm64 --x64 --publish never",
     "dist:linux": "electron-builder --config electron-builder.cjs --linux AppImage deb --x64 --publish never",
     "dist:linux:deb": "electron-builder --config electron-builder.cjs --linux deb --x64 --publish never",

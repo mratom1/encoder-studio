@@ -50,6 +50,8 @@ module.exports = {
   artifactName: 'EncoderStudio-${version}-${os}-${arch}.${ext}',
   win: { target: [{ target: 'nsis', arch: ['x64'] }] },
   appx: {
+    // electron-builder uses build/appx assets when present; these files are
+    // required by scripts/check-appx-assets.cjs to prevent sample-icon fallback.
     identityName: 'Mr.Atom.EncoderStudio',
     applicationId: 'EncoderStudio',
     displayName: 'Encoder Studio',
@@ -58,6 +60,7 @@ module.exports = {
     publisher: 'CN=44561569-28F6-4FCB-9F86-9A2F3822E5FF',
     backgroundColor: '#101116',
     languages: ['en-US'],
+    showNameOnTiles: false,
   },
   nsis: {
     oneClick: false,
